@@ -32,7 +32,13 @@ def main(page: ft.Page):
 
         save_button = ft.IconButton(icon=ft.Icons.SAVE_ALT_ROUNDED, on_click=save_task)
 
-        return ft.Row([task_field, edit_button, save_button])
+        def delete_task(_):
+            main_db.delete_task(task_id)
+            load_task()
+        
+        delete_button = ft.IconButton(icon=ft.Icons.DELETE, on_click=delete_task, icon_color=ft.Colors.RED)
+
+        return ft.Row([task_field, edit_button, save_button, delete_button])
 
     def add_task(_):
         if task_input.value:
